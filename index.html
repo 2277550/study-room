@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="六月铃的自习室，一款温柔、安静、可以真实使用的电子自习室。"
+    />
+    <meta name="theme-color" content="#f6f3eb" />
+    <title>六月铃的自习室 | Study Room</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <path d="M9 22V12h6v10" />
+      </symbol>
+      <symbol id="icon-timer" viewBox="0 0 24 24">
+        <path d="M10 2h4" />
+        <path d="M12 14l3-3" />
+        <circle cx="12" cy="14" r="8" />
+      </symbol>
+      <symbol id="icon-list-checks" viewBox="0 0 24 24">
+        <path d="m3 17 2 2 4-4" />
+        <path d="m3 7 2 2 4-4" />
+        <path d="M13 6h8" />
+        <path d="M13 12h8" />
+        <path d="M13 18h8" />
+      </symbol>
+      <symbol id="icon-book-open" viewBox="0 0 24 24">
+        <path d="M12 7v14" />
+        <path
+          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+        />
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m7 4 13 8-13 8z" />
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7" />
+        <path d="M7 7h10v10" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4" />
+        <path d="M16 2v4" />
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="M3 10h18" />
+      </symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24">
+        <path
+          d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"
+        />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m20 6-11 11-5-5" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path
+          d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L4 11l4.9 1.8a2 2 0 0 1 1.2 1.2L12 19l1.9-5a2 2 0 0 1 1.2-1.2L20 11l-4.9-1.8a2 2 0 0 1-1.2-1.2z"
+        />
+        <path d="M5 3v4" />
+        <path d="M3 5h4" />
+        <path d="M19 17v4" />
+        <path d="M17 19h4" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="icon-coffee" viewBox="0 0 24 24">
+        <path d="M10 2v2" />
+        <path d="M14 2v2" />
+        <path d="M16 8a1 1 0 0 1 1 1v1a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h12Z" />
+        <path d="M17 9h1a3 3 0 0 1 0 6h-1" />
+        <path d="M6 21h12" />
+        <path d="M8 17v4" />
+        <path d="M16 17v4" />
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="icon-maximize" viewBox="0 0 24 24">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+        <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+        <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="icon-paw" viewBox="0 0 24 24">
+        <circle cx="11" cy="4" r="2" />
+        <circle cx="18" cy="8" r="2" />
+        <circle cx="4" cy="8" r="2" />
+        <path
+          d="M9 20a5 5 0 0 1-5-5c0-2.2 1.8-4 4-4 .9 0 1.7.3 2.4.8a4.8 4.8 0 0 1 6.8 2.1c.4.8.6 1.6.6 2.4a4 4 0 0 1-4 4z"
+        />
+      </symbol>
+    </svg>
+
+    <div class="ambient-wash" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="回到自习室首页">
+          <span class="brand-mark">S<span>.</span></span>
+          <span class="brand-copy">
+            <strong>六月铃</strong>
+            <small>STUDY ROOM</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          <a class="nav-link is-active" href="#home">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+            <span>今日自习</span>
+          </a>
+          <a class="nav-link" href="#focus">
+            <svg aria-hidden="true"><use href="#icon-timer"></use></svg>
+            <span>专注计时</span>
+          </a>
+          <a class="nav-link" href="#tasks">
+            <svg aria-hidden="true"><use href="#icon-list-checks"></use></svg>
+            <span>今日任务</span>
+          </a>
+          <a class="nav-link" href="#progress">
+            <svg aria-hidden="true"><use href="#icon-book-open"></use></svg>
+            <span>学习进度</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="companion-note">
+            <span class="companion-thumb" aria-hidden="true"></span>
+            <span>
+              <strong>奶油与焦糖</strong>
+              <small>今天也会安静陪你学习</small>
+            </span>
+          </div>
+          <p class="local-note">
+            <svg aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+            学习数据仅保存在本机
+          </p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="date-block">
+            <span class="date-main" id="dateMain">十二月 10 日</span>
+            <span class="date-en" id="dateEnglish">Wednesday · December 10</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="save-state" id="saveState">
+              <span class="save-dot" aria-hidden="true"></span>
+              已在本机保存
+            </span>
+            <button class="button button-primary top-study-button" id="topStudyButton" type="button">
+              <svg aria-hidden="true"><use href="#icon-maximize"></use></svg>
+              <span>开始自习</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="intro" id="home" aria-labelledby="roomTitle">
+          <div class="welcome-copy">
+            <p class="eyebrow">A QUIET CORNER FOR YOUR DAY</p>
+            <h1 id="roomTitle">
+              <span>六月铃的自习室</span>
+              <em>Study Room</em>
+            </h1>
+            <p class="daily-quote">Little steps every day.</p>
+            <p class="welcome-note">
+              给今天留一段不被打扰的时间。把手机放远一点，慢慢进入自己的节奏。
+            </p>
+            <div class="welcome-meta">
+              <span id="greetingText">下午好，今天也慢慢来</span>
+              <span aria-hidden="true">·</span>
+              <span>宜 静心 / 读书</span>
+            </div>
+            <div class="welcome-actions">
+              <button class="button button-primary" id="heroStudyButton" type="button">
+                <svg aria-hidden="true"><use href="#icon-timer"></use></svg>
+                进入沉浸自习
+              </button>
+              <a class="text-link" href="#tasks">
+                先看看今日任务
+                <svg aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+          <figure class="hero-art">
+            <img
+              src="./assets/study-buddies.jpg"
+              alt="水彩画中的奶油色小猫和焦糖色小狗，在窗边安静陪伴学习"
+            />
+            <figcaption>
+              <span>STUDY BUDDIES</span>
+              <strong>奶油猫 &amp; 焦糖狗</strong>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="dashboard-grid" aria-label="今日学习面板">
+          <article class="panel timer-panel" id="focus" aria-labelledby="timerTitle">
+            <div class="panel-header timer-header">
+              <div>
+                <p class="section-kicker">QUIET FOCUS</p>
+                <h2 id="timerTitle">专注番茄钟</h2>
+              </div>
+              <div class="mode-switch" role="group" aria-label="计时模式">
+                <button class="mode-button is-active" id="modeFocusButton" type="button" aria-pressed="true">
+                  学习 25
+                </button>
+                <button class="mode-button" id="modeBreakButton" type="button" aria-pressed="false">
+                  休息 05
+                </button>
+              </div>
+            </div>
+
+            <div class="timer-body">
+              <div class="timer-ring" id="timerRing" style="--progress: 360deg">
+                <div class="timer-face">
+                  <span class="timer-status" id="timerStatus">准备专注</span>
+                  <time class="timer-display" id="timerDisplay" datetime="PT25M" aria-label="剩余 25 分钟">
+                    25:00
+                  </time>
+                  <span class="timer-caption" id="timerCaption">留一点安静给自己</span>
+                </div>
+                <span class="timer-orbit" aria-hidden="true"></span>
+              </div>
+
+              <div class="timer-side">
+                <div class="current-focus-block">
+                  <span class="field-label">现在专注于</span>
+                  <button class="current-task-button" id="currentTaskButton" type="button" title="切换到下一个未完成任务">
+                    <span id="currentTaskText">整理极限与连续的错题</span>
+                    <svg aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+                  </button>
+                </div>
+
+                <div class="timer-controls">
+                  <button class="button button-primary timer-primary" id="primaryTimerButton" type="button">
+                    <svg aria-hidden="true" id="primaryTimerIcon"><use href="#icon-play"></use></svg>
+                    <span id="primaryTimerText">开始专注</span>
+                  </button>
+                  <button class="icon-button" id="resetTimerButton" type="button" title="重置计时器" aria-label="重置计时器">
+                    <svg aria-hidden="true"><use href="#icon-rotate"></use></svg>
+                  </button>
+                </div>
+
+                <div class="timer-stats">
+                  <div class="timer-stat">
+                    <span>今日已专注</span>
+                    <strong><span id="focusMinutes">0</span> <small>分钟</small></strong>
+                  </div>
+                  <div class="timer-stat">
+                    <span>完成番茄钟</span>
+                    <strong><span id="pomodoroCount">0</span> <small>个</small></strong>
+                  </div>
+                </div>
+
+                <p class="timer-note">
+                  <svg aria-hidden="true"><use href="#icon-coffee"></use></svg>
+                  一轮结束后会自动切换到 5 分钟休息
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <div class="side-stack">
+            <article class="panel goals-panel" aria-labelledby="goalsTitle">
+              <div class="panel-header compact-header">
+                <div>
+                  <p class="section-kicker">TODAY'S INTENTION</p>
+                  <h2 id="goalsTitle">今日学习目标</h2>
+                </div>
+                <span class="completion-count" id="goalCount">0 / 3</span>
+              </div>
+              <p class="panel-note">不用写得很满，只留下今天最重要的几件事。</p>
+              <div class="goal-list" id="goalList"></div>
+              <button class="ghost-button" id="addGoalButton" type="button">
+                <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+                添加一个小目标
+              </button>
+            </article>
+
+            <article class="panel progress-panel" id="progress" aria-labelledby="progressTitle">
+              <div class="panel-header compact-header">
+                <div>
+                  <p class="section-kicker">TODAY'S RHYTHM</p>
+                  <h2 id="progressTitle">今日学习进度</h2>
+                </div>
+                <strong class="progress-value" id="progressValue">0%</strong>
+              </div>
+
+              <div
+                class="progress-track"
+                id="progressTrack"
+                role="progressbar"
+                aria-label="今日学习进度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <span id="progressFill"></span>
+              </div>
+              <p class="progress-hint" id="progressHint">从一个小目标开始吧。</p>
+
+              <div class="progress-breakdown">
+                <span>完成任务 <strong id="progressTaskCount">0 / 8</strong></span>
+                <span>专注番茄 <strong id="progressPomodoroCount">0 / 4</strong></span>
+              </div>
+
+              <div class="checkin-block">
+                <div class="checkin-heading">
+                  <div>
+                    <span class="field-label">DAILY CHECK-IN</span>
+                    <h3>今日打卡</h3>
+                  </div>
+                  <span class="streak">
+                    <svg aria-hidden="true"><use href="#icon-flame"></use></svg>
+                    连续 <strong id="streakDays">0</strong> 天
+                  </span>
+                </div>
+
+                <div class="week-dots" id="weekDots" aria-label="最近七天打卡记录"></div>
+
+                <button class="button checkin-button" id="checkInButton" type="button">
+                  <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+                  <span id="checkInButtonText">完成今日打卡</span>
+                </button>
+                <p class="checkin-message" id="checkInMessage" aria-live="polite">
+                  今天认真学过的每一分钟，都算数。
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel tasks-panel" id="tasks" aria-labelledby="tasksTitle">
+            <div class="panel-header">
+              <div>
+                <p class="section-kicker">COURSE TASKS</p>
+                <h2 id="tasksTitle">今日任务清单</h2>
+              </div>
+              <span class="task-summary" id="taskSummary">0 / 8 已完成</span>
+            </div>
+            <p class="panel-note">按课程放手边的事。完成后勾选，也可以随时添加。</p>
+            <div class="task-groups" id="taskGroups"></div>
+          </article>
+        </section>
+
+        <footer class="page-footer">
+          <span>六月铃的自习室</span>
+          <span>慢一点，也是在向前。</span>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="手机端导航">
+      <a class="is-active" href="#home">
+        <svg aria-hidden="true"><use href="#icon-home"></use></svg>
+        <span>自习室</span>
+      </a>
+      <a href="#focus">
+        <svg aria-hidden="true"><use href="#icon-timer"></use></svg>
+        <span>专注</span>
+      </a>
+      <a href="#tasks">
+        <svg aria-hidden="true"><use href="#icon-list-checks"></use></svg>
+        <span>任务</span>
+      </a>
+      <a href="#progress">
+        <svg aria-hidden="true"><use href="#icon-book-open"></use></svg>
+        <span>进度</span>
+      </a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <section
+      class="immersive"
+      id="immersive"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="immersiveTitle"
+    >
+      <div class="immersive-sky" aria-hidden="true">
+        <span class="cloud cloud-one"></span>
+        <span class="cloud cloud-two"></span>
+        <span class="cloud cloud-three"></span>
+        <span class="sun-wash"></span>
+      </div>
+
+      <header class="immersive-top">
+        <div class="immersive-brand">
+          <span class="brand-mark small">S<span>.</span></span>
+          <span>
+            <strong id="immersiveTitle">Study with me</strong>
+            <small>六月铃的自习室</small>
+          </span>
+        </div>
+        <button class="button immersive-exit" id="exitImmersiveButton" type="button">
+          <svg aria-hidden="true"><use href="#icon-x"></use></svg>
+          退出自习
+        </button>
+      </header>
+
+      <div class="immersive-main">
+        <div class="immersive-content">
+          <p class="immersive-kicker">A QUIET MOMENT, JUST FOR YOU</p>
+          <div class="immersive-mode">
+            <span class="breathing-dot" aria-hidden="true"></span>
+            <span id="immersiveModeText">专注中 · 25 分钟</span>
+          </div>
+          <time class="immersive-time" id="immersiveTime" datetime="PT25M">25:00</time>
+
+          <div class="immersive-timer-line" aria-hidden="true">
+            <span id="immersiveTimerFill"></span>
+          </div>
+
+          <div class="immersive-task-block">
+            <span class="field-label">此刻只做这一件事</span>
+            <strong id="immersiveTaskText">整理极限与连续的错题</strong>
+            <button class="text-link immersive-next-task" id="immersiveNextTaskButton" type="button">
+              换一个任务
+              <svg aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+            </button>
+          </div>
+
+          <div class="immersive-controls">
+            <button class="button immersive-primary" id="immersivePrimaryButton" type="button">
+              <svg aria-hidden="true" id="immersivePrimaryIcon"><use href="#icon-play"></use></svg>
+              <span id="immersivePrimaryText">开始专注</span>
+            </button>
+            <button
+              class="icon-button immersive-icon-button"
+              id="immersiveResetButton"
+              type="button"
+              title="重置计时器"
+              aria-label="重置计时器"
+            >
+              <svg aria-hidden="true"><use href="#icon-rotate"></use></svg>
+            </button>
+            <button class="button immersive-mode-button" id="immersiveModeButton" type="button">
+              切换到休息
+            </button>
+          </div>
+
+          <div class="immersive-daily-progress">
+            <div>
+              <span>今日学习进度</span>
+              <strong id="immersiveProgressValue">0%</strong>
+            </div>
+            <div class="immersive-progress-track" aria-hidden="true">
+              <span id="immersiveProgressFill"></span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="immersive-pet">
+          <img
+            src="./assets/study-buddies.jpg"
+            alt="小猫和小狗在洒满晨光的书桌边陪伴你学习"
+          />
+          <figcaption>
+            <svg aria-hidden="true"><use href="#icon-paw"></use></svg>
+            奶油和焦糖都在这里，不用着急。
+          </figcaption>
+        </figure>
+      </div>
+
+      <footer class="immersive-footer">
+        <span>Little steps every day.</span>
+        <span>把世界调成静音，只听见笔尖经过纸面的声音。</span>
+      </footer>
+    </section>
+  </body>
+</html>
